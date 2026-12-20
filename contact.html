@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ways to Connect</title>
+    <link rel="icon" type="image/png" href="assests/images/logo_1.png">
+    <link rel="stylesheet" href="assests/css/style.css">
+    <script src="assests/js/shared.js" defer></script>
+    <script src="assests/js/resume-loader.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <img src="assests/images/logo_1.png" alt="Portfolio Logo" class="logo-image">
+                <span class="logo-text">Contact</span>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="projects.html">My Projects</a>
+                <a href="skills.html">My Skills</a>
+                <a href="about.html">About Me</a>
+                <a href="contact.html">Ways to Connect</a>
+            </nav>
+            <button class="header-button">Get In Touch</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Ways to Connect</h1>
+            <div class="section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <p>Email: <span id="email">Loading...</span></p>
+                    <p>Phone: <span id="phone">Loading...</span></p>
+                    <p>Location: <span id="location">Loading...</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function populateContact(data = {}) {
+            const contact = data.contact || {};
+            document.getElementById('email').textContent = contact.email || 'Not provided';
+            document.getElementById('phone').textContent = contact.phone || 'Not provided';
+            document.getElementById('location').textContent = contact.location || 'Not provided';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateContact(window.resumeData);
+            if (window.loadResumeFromPDF) {
+                window.loadResumeFromPDF('assests/docs/Resume.pdf')
+                    .then(populateContact)
+                    .catch(() => populateContact());
+            }
+        });
+    </script>
+</body>
+</html>

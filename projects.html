@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Projects</title>
+	<link rel="stylesheet" href="assests/css/style.css">
+	<script src="assests/js/shared.js" defer></script>
+</head>
+<body>
+	<header>
+		<div class="header-container">
+			<a class="logo" href="index.html">
+				<img src="assests/images/logo_1.png" alt="Portfolio Logo" class="logo-image">
+				<span class="logo-text">Projects</span>
+			</a>
+			<nav>
+				<a href="index.html">Home</a>
+				<a href="projects.html">My Projects</a>
+				<a href="skills.html">My Skills</a>
+				<a href="about.html">About Me</a>
+				<a href="contact.html">Ways to Connect</a>
+			</nav>
+			<button class="header-button">Get In Touch</button>
+		</div>
+	</header>
+
+	<main>
+		<section class="projects-section">
+			<div class="projects-container">
+				<h2 class="projects-title">Projects & Data</h2>
+				<p class="projects-description">Fetch resume data across pages using BroadcastChannel or PDF extraction. Test the ML-powered classification system.</p>
+
+				<div class="button-group">
+					<button id="btn-request-broadcast" class="btn-action primary">Request Resume via Broadcast</button>
+					<button id="btn-fetch-about" class="btn-action secondary">Fetch About Page</button>
+				</div>
+
+				<div id="output"></div>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		const out = document.getElementById('output');
+		function log(msg) { out.textContent = typeof msg === 'string' ? msg : JSON.stringify(msg, null, 2); }
+
+		document.getElementById('btn-request-broadcast').addEventListener('click', async () => {
+			if (!window.SiteCommands) return log('SiteCommands not loaded');
+			// Try to ask other open pages (about.html) for resume via broadcast
+			const responses = await SiteCommands.runCommand('getResume', null, { broadcast: true, timeout: 1200 });
+			if (responses && responses.length) {
+				log(responses.map(r => r.result || r.error));
+			} else {
+				log('No broadcast responses — falling back to fetch method (click Fetch about)');
+			}
+		});
+
+		document.getElementById('btn-fetch-about').addEventListener('click', async () => {
+			if (!window.SiteCommands) return log('SiteCommands not loaded');
+			try {
+				const resume = await SiteCommands.fetchResumeFrom('about.html');
+				if (resume) log(resume);
+				else log('Could not extract resumeData from about.html');
+			} catch (e) {
+				log('Fetch failed: ' + e.message);
+			}
+		});
+
+		// Optional: allow console shortcut
+		window.getAboutResume = async function () {
+			if (!window.SiteCommands) return null;
+			const r = await SiteCommands.fetchResumeFrom('about.html');
+			return r;
+		};
+	</script>
+</body>
+</html>

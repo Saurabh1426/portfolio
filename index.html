@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="icon" type="image/png" href="assests/images/logo_1.png">
+    <link rel="stylesheet" href="assests/css/style.css">
+    <script src="assests/js/shared.js" defer></script>
+    <script src="assests/js/interaction.js" defer></script>
+</head>
+<body>
+    <header>
+    <div class="header-container">
+        <a class="logo" href="index.html">
+        <img src="assests/images/logo_1.png" alt="Portfolio Logo" class="logo-image">
+        <span class="logo-text"></span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="projects.html">My Projects</a>
+            <a href="skills.html">My Skills</a>
+            <a href="about.html">About Me</a>
+            <a href="contact.html">Ways to Connect</a>
+        </nav>
+        <button class="header-button">Get In Touch
+        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="button-icon" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+        </button>
+    </div>
+    </div>
+    </header>
+
+    <main>
+        <!-- About/Intro Section -->
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-content">
+                    <img alt="Profile Photo" class="profile-photo" src="assests/images/profile.jpg">
+                    <div class="about-text">
+                        <h2 class="about-subtitle">WHO I AM</h2>
+                        <h1 class="about-title">Saurabh Mhatre</h1>
+                        <div class="about-rating">
+                            <span class="rating-stars" id="ratingStars" role="slider" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0">
+                                <span class="stars-empty">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                </span>
+                                <span class="stars-filled" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                </span>
+                            </span>
+                            <span class="rating-count" id="ratingCount">1 Year of Experience</span>
+                        </div>
+                        <p class="about-description">
+                            I'm a passionate developer with expertise in web development, UI/UX design, and full-stack applications. 
+                            I love creating beautiful and functional digital solutions that solve real-world problems. 
+                            With a strong foundation in modern technologies and best practices, I deliver high-quality projects 
+                            that exceed expectations.
+                        </p>
+                        <div class="about-skills">
+                            <span class="skill-label">Skills</span>
+                            <div class="skill-tags">
+                                <span class="skill-tag">HTML/CSS</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Web Design</span>
+                            </div>
+                        </div>
+                        <div class="about-actions">
+                            <a class="btn-primary" href="assests/docs/Resume.pdf" download>Download Resume</a>
+                            <button class="btn-secondary" aria-label="Like or favorite">
+                                <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
